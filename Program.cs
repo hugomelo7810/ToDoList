@@ -20,6 +20,14 @@ while (option != 6)
         Console.Write("Write a task: ");
         string task = Console.ReadLine();
 
+        if (string.IsNullOrWhiteSpace(task))
+        {
+            Console.WriteLine("Task tittle cannot be empty");
+            Console.ReadKey();
+            Console.Clear();
+            return;
+        }
+
         Console.Write("Write when your task finish (dd/MM/yyyy): ");
 
         if (DateTime.TryParseExact(
@@ -37,6 +45,14 @@ while (option != 6)
             Console.ReadKey();
             Console.Clear();
             return;
+        }
+
+        if (taskFinish.Date < DateTime.Today)
+        {
+            Console.WriteLine("The end date cannot be earlier than today.");
+            Console.ReadKey();
+            Console.Clear();
+            return
         }
 
         tasks.Add(new TodoTask
