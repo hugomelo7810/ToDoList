@@ -1,4 +1,5 @@
 ﻿using ToDoList;
+
 Console.WriteLine("Welcome to the ToDo List!");
 int option = 0;
 List<TodoTask> tasks = new List<TodoTask>();
@@ -52,7 +53,7 @@ while (option != 6)
             Console.WriteLine("The end date cannot be earlier than today.");
             Console.ReadKey();
             Console.Clear();
-            return
+            return;
         }
 
         tasks.Add(new TodoTask
@@ -173,6 +174,13 @@ while (option != 6)
             {
                 Console.WriteLine("Write how you want to rename it:");
                 string newTitle = Console.ReadLine();
+                if (string.IsNullOrWhiteSpace(newTitle))
+                {
+                    Console.WriteLine("Task tittle cannot be empty");
+                    Console.ReadKey();
+                    Console.Clear();
+                    return;
+                }
                 TodoTask selecetdTask = tasks[taskIndex - 1];
                 selecetdTask.Title = newTitle;
                 Console.WriteLine("Your task has been renamed.");
